@@ -1,0 +1,40 @@
+name: Staking rewards tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: foundry-staking-rewards
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          path: foundry-staking-rewards
+          persist-credentials: false
+
+      # Match the sibling directories in remappings.txt.
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          repository: foundry-rs/forge-std
+          ref: 429be6ed31a005436cf769b5919680a53d3cefac # v1.18.0
+          path: shared-libraries/forge-std
+          persist-credentials: false
+
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          repository: OpenZeppelin/openzeppelin-contracts
+          ref: cab19933c33c2ad1d4c7a84864a3601dddfd16f3 # v5.7.0
+          path: shared-libraries/openzeppelin-contracts
+          persist-credentials: false
+
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1
+        with:
+          version: v1.8.5
+
+      - run: forge fmt --check test
+      - run: forge test -vvv

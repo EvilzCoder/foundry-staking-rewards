@@ -1,0 +1,2 @@
+forge-std/=../shared-libraries/forge-std/src/
+@openzeppelin/contracts/=../shared-libraries/openzeppelin-contracts/contracts/
